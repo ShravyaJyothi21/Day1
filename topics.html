@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Topics Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-right: 15px;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label {
+            flex: 1;
+            cursor: pointer;
+            user-select: none;
+            font-size: 16px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .checkbox-item input[type="checkbox"]:checked + label {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-reset {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-reset:hover {
+            background-color: #d0d0d0;
+        }
+
+        .progress-bar {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .progress-container {
+            background-color: #eee;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Learning Topics Checklist</h1>
+        
+        <div class="checkbox-group" id="checkboxGroup">
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic1">
+                <label for="topic1">Api Gateway</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic2">
+                <label for="topic2">Microservices</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic3">
+                <label for="topic3">Rest API</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic4">
+                <label for="topic4">JSON</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic5">
+                <label for="topic5">JWT</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic6">
+                <label for="topic6">Auth</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic7">
+                <label for="topic7">Parent and Child POM</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic8">
+                <label for="topic8">Dependency Injection</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic9">
+                <label for="topic9">End Points Latency P95</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic10">
+                <label for="topic10">API Call and Response Error and Exceptions</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic11">
+                <label for="topic11">Metrics of a Particular Endpoint</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="topic12">
+                <label for="topic12">About Spring Boot Architecture</label>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-reset" onclick="resetAll()">Reset All</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-label">Learning Progress</div>
+            <div class="progress-container">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text"><span id="progressText">0</span>/12 topics completed</div>
+        </div>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+
+        function updateProgress() {
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percentage = (checked / checkboxes.length) * 100;
+            progressFill.style.width = percentage + '%';
+            progressText.textContent = checked;
+            
+            // Save progress to localStorage
+            saveProgress();
+        }
+
+        function resetAll() {
+            checkboxes.forEach(checkbox => checkbox.checked = false);
+            updateProgress();
+        }
+
+        function saveProgress() {
+            const progress = {};
+            checkboxes.forEach((checkbox, index) => {
+                progress[`topic${index + 1}`] = checkbox.checked;
+            });
+            localStorage.setItem('topicsProgress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('topicsProgress');
+            if (saved) {
+                const progress = JSON.parse(saved);
+                checkboxes.forEach((checkbox, index) => {
+                    checkbox.checked = progress[`topic${index + 1}`] || false;
+                });
+                updateProgress();
+            }
+        }
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateProgress);
+        });
+
+        // Load progress on page load
+        window.addEventListener('DOMContentLoaded', loadProgress);
+    </script>
+</body>
+</html>
